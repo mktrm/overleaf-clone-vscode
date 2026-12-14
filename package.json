@@ -1,0 +1,47 @@
+{
+  "name": "overleaf-clone",
+  "displayName": "Overleaf Clone",
+  "description": "Clone an Overleaf project from its link, name the folder after the paper, open it and start Claude Code.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.94.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "overleafClone.clone", "title": "Overleaf: Clone Project from Link" }
+    ],
+    "configuration": {
+      "title": "Overleaf Clone",
+      "properties": {
+        "overleafClone.reposDir": {
+          "type": "string",
+          "default": "~/Documents/repos",
+          "description": "Folder that Overleaf projects are cloned into."
+        },
+        "overleafClone.openClaudeCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open Claude Code in the project window after it opens."
+        },
+        "overleafClone.claudeCommand": {
+          "type": "string",
+          "default": "claude-vscode.editor.open",
+          "description": "Command used to open Claude Code (e.g. claude-vscode.sidebar.open for the side bar)."
+        },
+        "overleafClone.alwaysConfirmName": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ask to confirm the folder name even when the real Overleaf project name was found."
+        },
+        "overleafClone.gitPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to git. Empty uses the one VS Code's Git extension found."
+        }
+      }
+    }
+  }
+}
